@@ -5,7 +5,8 @@
 // REGLA: solo se anuncia como «ready» (Disponible) lo que el catálogo de plugins marca `hecho`
 // (backend/plugin-catalog-service/seed/plugins-dependencias.json). «included» = viene en toda cuenta y no se puede quitar
 // (`included: true` del catálogo). Lo demás es «soon» (Pronto). Al terminar un módulo, se cambia aquí `state`.
-// La conciliación bancaria y el flujo de caja NO se listan aparte: ya vienen dentro de «Cuentas por cobrar y por pagar».
+// La conciliación bancaria y el flujo de caja vienen dentro de «Cuentas por cobrar y por pagar», y los estados financieros dentro de
+// «Contabilidad general»: el catálogo los retiró como módulos aparte el 2026-12-01.
 // Las dependencias salen del catálogo y se limitan a los módulos que se muestran aquí.
 
 export type PluginState = "included" | "ready" | "soon";
@@ -42,7 +43,6 @@ export const plugins: PluginMeta[] = [
   { id: "electronicInvoicing", code: "finance.electronic_invoicing", area: "finance", state: "ready", deps: ["catalogProducts", "contacts", "establishments", "electronicCertificate"] },
   { id: "accountsReceivablePayable", code: "finance.accounts_receivable_payable", area: "finance", state: "ready", deps: ["electronicInvoicing", "generalLedger"] },
   { id: "generalLedger", code: "finance.general_ledger", area: "finance", state: "ready", deps: [] },
-  { id: "financialReports", code: "finance.financial_reports", area: "finance", state: "soon", deps: ["generalLedger"] },
   { id: "budgets", code: "finance.budgets", area: "finance", state: "soon", deps: ["generalLedger"] },
   { id: "fixedAssets", code: "finance.fixed_assets", area: "finance", state: "soon", deps: ["generalLedger"] },
   { id: "contacts", code: "crm.contacts", area: "sales", state: "included", deps: [] },
@@ -68,7 +68,7 @@ export const plugins: PluginMeta[] = [
   { id: "quoteComparison", code: "purchasing.quote_comparison", area: "purchasing", state: "soon", deps: ["requests", "suppliers"] },
   { id: "supplierEvaluation", code: "purchasing.supplier_evaluation", area: "purchasing", state: "soon", deps: ["suppliers"] },
   { id: "floorplan", code: "restaurant.floorplan", area: "restaurant", state: "ready", deps: ["establishments"] },
-  { id: "reservations", code: "restaurant.reservations", area: "restaurant", state: "soon", deps: ["floorplan"] },
+  { id: "reservations", code: "restaurant.reservations", area: "restaurant", state: "ready", deps: ["floorplan"] },
   { id: "dashboards", code: "bi.dashboards", area: "bi", state: "soon", deps: ["generalLedger", "kardex", "leadsPipeline"] },
   { id: "kpis", code: "bi.kpis", area: "bi", state: "soon", deps: ["dashboards"] },
   { id: "exports", code: "bi.exports", area: "bi", state: "soon", deps: ["dashboards"] },
@@ -84,13 +84,13 @@ export const plugins: PluginMeta[] = [
   { id: "qualityControl", code: "production.quality_control", area: "production", state: "soon", deps: ["orders"] },
   { id: "maintenance", code: "production.maintenance", area: "production", state: "soon", deps: ["orders"] },
   { id: "mrp", code: "production.mrp", area: "production", state: "soon", deps: ["bom", "kardex", "purchaseOrders"] },
-  { id: "tasksKanban", code: "projects.tasks_kanban", area: "projects", state: "soon", deps: [] },
-  { id: "timeTracking", code: "projects.time_tracking", area: "projects", state: "soon", deps: ["tasksKanban"] },
-  { id: "resourceAllocation", code: "projects.resource_allocation", area: "projects", state: "soon", deps: ["tasksKanban", "employees"] },
-  { id: "projectBilling", code: "projects.project_billing", area: "projects", state: "soon", deps: ["timeTracking", "electronicInvoicing"] },
+  { id: "tasksKanban", code: "projects.tasks_kanban", area: "projects", state: "ready", deps: [] },
+  { id: "timeTracking", code: "projects.time_tracking", area: "projects", state: "ready", deps: ["tasksKanban"] },
+  { id: "resourceAllocation", code: "projects.resource_allocation", area: "projects", state: "ready", deps: ["tasksKanban"] },
+  { id: "projectBilling", code: "projects.project_billing", area: "projects", state: "ready", deps: ["timeTracking", "electronicInvoicing"] },
   { id: "notifications", code: "comm.notifications", area: "comm", state: "included", deps: [] },
   { id: "sharedDocuments", code: "comm.shared_documents", area: "comm", state: "included", deps: [] },
-  { id: "internalChat", code: "comm.internal_chat", area: "comm", state: "soon", deps: [] },
+  { id: "internalChat", code: "comm.internal_chat", area: "comm", state: "included", deps: [] },
   { id: "sharedCalendar", code: "comm.shared_calendar", area: "comm", state: "soon", deps: [] },
   { id: "onlineCatalog", code: "ecommerce.online_catalog", area: "ecommerce", state: "soon", deps: ["catalogProducts"] },
   { id: "cart", code: "ecommerce.cart", area: "ecommerce", state: "soon", deps: ["onlineCatalog"] },
@@ -118,10 +118,9 @@ export const areaOfPrefix: Record<string, PluginArea> = {
 /**
  * Módulos del catálogo que la landing NO muestra (la lista es en vivo y trae todo lo público):
  *  - `infra.gateway`: pieza técnica interna, no una función que el cliente reconozca.
- *  - conciliación bancaria y flujo de caja: ya vienen DENTRO de «Cuentas por cobrar y por pagar», así que listarlos aparte como «Pronto»
- *    contradiría lo que el sistema ya hace. Quitar de aquí cuando el catálogo los pode.
+ * (La conciliación bancaria y el flujo de caja se ocultaban aquí hasta que el catálogo los retiró, el 2026-12-01.)
  */
-export const hiddenCodes = ["infra.gateway", "finance.bank_reconciliation", "finance.cash_flow"] as const;
+export const hiddenCodes = ["infra.gateway"] as const;
 
 /**
  * IVA que se suma al total de «Cuánto costaría», en puntos básicos (1500 = 15 %). Es el mismo valor que el catálogo de plugins
