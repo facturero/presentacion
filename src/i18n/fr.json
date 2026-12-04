@@ -170,6 +170,8 @@
       "supportTickets": { "name": "Tickets de support", "text": "Traitez et suivez les demandes et réclamations de vos clients." },
       "marketingAutomation": { "name": "Marketing par e-mail", "text": "Campagnes et e-mails automatiques pour vos clients." },
       "quotes": { "name": "Devis", "text": "Préparez des devis et transformez-les en facture lorsque le client accepte." },
+      "salesOrders": { "name": "Commandes et livraisons", "text": "De la commande au bon de livraison et à la facture, avec stock réservé et limite de crédit." },
+      "priceLists": { "name": "Listes de prix et remises", "text": "Prix par client ou par quantité et remise maximale de chaque vendeur." },
       "surveys": { "name": "Enquêtes de satisfaction", "text": "Mesurez la satisfaction de vos clients (NPS, CSAT)." },
       "customerPortal": { "name": "Portail client", "text": "Vos clients consultent eux-mêmes leurs factures et commandes." },
       "posCore": { "name": "Point de vente", "text": "Encaissez au comptoir depuis la caisse web ou POS Kiosko, avec caisses et sessions, remises et promotions." },

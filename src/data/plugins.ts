@@ -50,7 +50,9 @@ export const plugins: PluginMeta[] = [
   { id: "interactionHistory", code: "crm.interaction_history", area: "sales", state: "soon", deps: ["contacts"] },
   { id: "supportTickets", code: "crm.support_tickets", area: "sales", state: "soon", deps: ["contacts"] },
   { id: "marketingAutomation", code: "crm.marketing_automation", area: "sales", state: "soon", deps: ["contacts"] },
-  { id: "quotes", code: "crm.quotes", area: "sales", state: "soon", deps: ["leadsPipeline", "catalogProducts"] },
+  { id: "quotes", code: "crm.quotes", area: "sales", state: "soon", deps: ["catalogProducts"] },
+  { id: "salesOrders", code: "sales.orders", area: "sales", state: "soon", deps: ["electronicInvoicing", "warehouses"] },
+  { id: "priceLists", code: "sales.price_lists", area: "sales", state: "soon", deps: [] },
   { id: "surveys", code: "crm.surveys", area: "sales", state: "soon", deps: ["supportTickets"] },
   { id: "customerPortal", code: "crm.customer_portal", area: "sales", state: "soon", deps: ["supportTickets", "quotes"] },
   { id: "posCore", code: "pos.core", area: "pos", state: "ready", deps: ["catalogProducts"] },
@@ -111,7 +113,7 @@ export const plugins: PluginMeta[] = [
  * nueva) aparece igual, en un grupo con el nombre de categoría que traiga el catálogo.
  */
 export const areaOfPrefix: Record<string, PluginArea> = {
-  finance: "finance", crm: "sales", pos: "pos", inventory: "inventory", infra: "inventory", purchasing: "purchasing", restaurant: "restaurant",
+  finance: "finance", crm: "sales", sales: "sales", pos: "pos", inventory: "inventory", infra: "inventory", purchasing: "purchasing", restaurant: "restaurant",
   bi: "bi", hr: "hr", production: "production", projects: "projects", comm: "comm", ecommerce: "ecommerce", admin: "admin", org: "admin",
 };
 

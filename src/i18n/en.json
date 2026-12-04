@@ -170,6 +170,8 @@
       "supportTickets": { "name": "Support tickets", "text": "Handle and follow up on your customers' requests and complaints." },
       "marketingAutomation": { "name": "Email marketing", "text": "Campaigns and automatic emails for your customers." },
       "quotes": { "name": "Quotes", "text": "Prepare quotes and turn them into an invoice when the customer accepts." },
+      "salesOrders": { "name": "Sales orders and deliveries", "text": "From order to delivery guide and invoice, with reserved stock and credit limits." },
+      "priceLists": { "name": "Price lists and discounts", "text": "Prices per customer or quantity and each salesperson's maximum discount." },
       "surveys": { "name": "Satisfaction surveys", "text": "Measure how satisfied your customers are (NPS, CSAT)." },
       "customerPortal": { "name": "Customer portal", "text": "Your customers check their invoices and orders by themselves." },
       "posCore": { "name": "Point of sale", "text": "Take payments at the counter from the web register or POS Kiosko, with cash sessions, discounts and promotions." },
